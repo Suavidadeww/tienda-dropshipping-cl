@@ -13,7 +13,6 @@ const nextConfig = {
     ],
   },
 
-  // Cabeçalhos de segurança aplicados a toda rota.
   async headers() {
     return [
       {
@@ -24,6 +23,15 @@ const nextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         ],
+      },
+      {
+        // A página de design system nunca deve ser indexada.
+        source: '/design-system/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
+        source: '/design-system',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
     ];
   },

@@ -1,78 +1,63 @@
-import type { SVGProps } from 'react';
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+  Info,
+  Instagram,
+  Loader2,
+  Mail,
+  Menu,
+  Minus,
+  Plus,
+  Search,
+  ShoppingBag,
+  Star,
+  Trash2,
+  X,
+  type LucideIcon,
+  type LucideProps,
+} from 'lucide-react';
 
-type IconProps = SVGProps<SVGSVGElement>;
-
-const strokeProps = {
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.8,
-  strokeLinecap: 'round' as const,
-  strokeLinejoin: 'round' as const,
-};
-
-export function IconMenu(props: IconProps) {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" {...strokeProps} {...props}>
-      <path d="M4 7h16M4 12h16M4 17h16" />
-    </svg>
+/**
+ * Camada única de ícones.
+ *
+ * Todos os ícones do projeto saem daqui com o mesmo traço (1.5px) e tamanho
+ * base (20px). Nenhum componente importa `lucide-react` diretamente — assim é
+ * possível trocar a biblioteca inteira editando este arquivo.
+ */
+function withBaseStroke(Icon: LucideIcon) {
+  const Wrapped = (props: LucideProps) => (
+    <Icon size={20} strokeWidth={1.5} aria-hidden="true" {...props} />
   );
+  return Wrapped;
 }
 
-export function IconClose(props: IconProps) {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" {...strokeProps} {...props}>
-      <path d="M6 6l12 12M18 6L6 18" />
-    </svg>
-  );
-}
-
-export function IconArrowRight(props: IconProps) {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" {...strokeProps} {...props}>
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
-export function IconArrowLeft(props: IconProps) {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" {...strokeProps} {...props}>
-      <path d="M19 12H5M11 18l-6-6 6-6" />
-    </svg>
-  );
-}
-
-export function IconArrowUpRight(props: IconProps) {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" {...strokeProps} {...props}>
-      <path d="M7 17L17 7M9 7h8v8" />
-    </svg>
-  );
-}
-
-export function IconCheck(props: IconProps) {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" {...strokeProps} {...props}>
-      <path d="M5 12.5l4.5 4.5L19 7" />
-    </svg>
-  );
-}
-
-export function IconMail(props: IconProps) {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" {...strokeProps} {...props}>
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="M3.5 7l8.5 6 8.5-6" />
-    </svg>
-  );
-}
-
-export function IconInstagram(props: IconProps) {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" {...strokeProps} {...props}>
-      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
+export const IconAlertCircle = withBaseStroke(AlertCircle);
+export const IconArrowLeft = withBaseStroke(ArrowLeft);
+export const IconArrowRight = withBaseStroke(ArrowRight);
+export const IconArrowUpRight = withBaseStroke(ArrowUpRight);
+export const IconCheck = withBaseStroke(Check);
+export const IconChevronDown = withBaseStroke(ChevronDown);
+export const IconChevronLeft = withBaseStroke(ChevronLeft);
+export const IconChevronRight = withBaseStroke(ChevronRight);
+export const IconChevronsLeft = withBaseStroke(ChevronsLeft);
+export const IconChevronsRight = withBaseStroke(ChevronsRight);
+export const IconInfo = withBaseStroke(Info);
+export const IconInstagram = withBaseStroke(Instagram);
+export const IconLoader = withBaseStroke(Loader2);
+export const IconMail = withBaseStroke(Mail);
+export const IconMenu = withBaseStroke(Menu);
+export const IconMinus = withBaseStroke(Minus);
+export const IconPlus = withBaseStroke(Plus);
+export const IconSearch = withBaseStroke(Search);
+export const IconShoppingBag = withBaseStroke(ShoppingBag);
+export const IconStar = withBaseStroke(Star);
+export const IconTrash = withBaseStroke(Trash2);
+export const IconClose = withBaseStroke(X);

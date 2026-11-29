@@ -1,11 +1,17 @@
 'use client';
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import * as TooltipPrimitive from '@radix-ui/react-tooltip';
 import { useState } from 'react';
 
+import { ToastProvider } from '@/components/ui/toast';
+
 /**
- * React Query para mutações/cache no cliente (carrinho, conta).
- * O catálogo público continua sendo renderizado no servidor.
+ * Provedores globais da aplicação.
+ *
+ * - QueryClient: cache e mutações no cliente (carrinho, conta).
+ * - TooltipProvider: atraso único de 200ms para todos os tooltips da árvore.
+ * - ToastProvider: fila de notificações, controlada por `useToast()`.
  */
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(
@@ -21,5 +27,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
       })
   );
 
-  return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipPrimitive.Provider delayDuration={200} skipDelayDuration={300}>
+        <ToastProvider>{children}</ToastProvider>
+      </TooltipPrimitive.Provider>
+    </QueryClientProvider>
+  );
 }
