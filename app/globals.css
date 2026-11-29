@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --radius-card: 16px;
+    --radius-control: 12px;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  /* Neon é a cor de seleção: fundo neon + texto preto (contraste garantido). */
+  ::selection {
+    background-color: #39ff14;
+    color: #0a0a0a;
+  }
+
+  /* Foco visível em qualquer fundo: herda a cor do texto do contexto. */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Container central do layout. */
+  .shell {
+    @apply mx-auto w-full max-w-shell px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Rótulo pequeno em caixa alta usado acima de títulos. */
+  .eyebrow {
+    @apply font-display text-xs uppercase tracking-[0.2em] text-muted;
+  }
+}
+
+/* Skeleton com brilho. CSS puro para evitar dependência de plugin de nesting. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #f5f5f5;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: skeleton-shimmer 1.6s infinite;
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
