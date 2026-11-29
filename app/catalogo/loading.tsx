@@ -9,11 +9,11 @@ export default function CatalogoLoading() {
 
       <div className="mt-8 flex flex-wrap gap-2">
         {Array.from({ length: 5 }).map((_, index) => (
-          <div key={index} className="skeleton h-9 w-28 rounded-full" />
+          <div key={index} className="skeleton h-9 w-28 rounded-pill" />
         ))}
       </div>
 
-      <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+      <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
         {Array.from({ length: 8 }).map((_, index) => (
           <div key={index}>
             <div className="skeleton aspect-[4/5] w-full rounded-card" />

@@ -2,24 +2,57 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versão segue SemVer.
 
-## [0.1.0] — PARTE 1
+## [0.2.0] — PARTE 2 (Design System)
 
 ### Adicionado
-- Configuração do projeto: Next.js 14, TypeScript strict, Tailwind, ESLint.
-- `config/brand.ts` como fonte única da marca (nome, contato, value props, categorias).
-- Design system: paleta preto/branco/neon, tipografia Space Grotesk + Inter via `next/font`.
-- Componentes de UI: Button/ButtonLink, Badge, Price, SectionHeading, EmptyState, ícones SVG.
-- Layout raiz com `lang="es-CL"`, metadata, Open Graph, header sticky e footer.
-- Home com hero, faixa de confiança, grade de categorias, destacados e manifesto.
-- Rota `/catalogo` com filtro por categoria, skeleton de carregamento e estado vazio.
-- Newsletter com React Hook Form + Zod no cliente e validação + rate limit no servidor.
-- `app/error.tsx`, `app/not-found.tsx`, `app/robots.ts`, `app/sitemap.ts`.
-- Infra: validação de env com Zod, formatadores CLP/data, cliente Supabase (browser, servidor, público, service role).
-- Schema completo `0001_init.sql` com RLS em 10 tabelas, triggers de `updated_at` e bucket de Storage.
-- `seed.sql` com as 5 categorias iniciais.
-- README, PROGRESS.md e CHANGELOG.md.
+
+**Tokens**
+
+- Tokens semânticos no Tailwind: `base`, `content`, `content-muted`, `content-faint`,
+  `subtle`, `edge`, `edge-strong`, `inverse`, `inverse-content`, `accent`,
+  `accent-hover`, `accent-content`.
+- CSS variables em `globals.css` com as classes `.surface-light` e `.surface-dark`.
+- Breakpoints sobrescritos: `xs 360 · sm 768 · md 1024 · lg 1280 · xl 1536`.
+- Keyframes e animações: `shimmer`, `fade-in`, `fade-out`, `slide-in-right`,
+  `slide-in-bottom`, `scale-in`, `pulse-soft` — todas entre 150ms e 250ms.
+- Durações de transição tokenizadas: `fast` 150ms, padrão 200ms, `slow` 250ms.
+- Raios `rounded-card` (16px), `rounded-control` (12px) e `rounded-pill`.
+- Sombras `card`, `lift` e `overlay`.
+
+**Componentes**
+
+- `Button` / `ButtonLink`: 4 variantes, 4 tamanhos, `loading`, `loadingText`, ícones.
+- `Input`, `Textarea`, `Select` (Radix), com rótulo, dica e erro associados por `aria-describedby`.
+- `Checkbox`, `RadioGroup`, `Switch` sobre primitives do Radix.
+- `Badge` (4 variantes, 2 tamanhos) e `Chip` (selecionável e removível).
+- `Card` + `CardHeader` / `CardTitle` / `CardDescription` / `CardContent` / `CardFooter`.
+- `Dialog` / `Modal`, `Drawer` (bottom e right), `Tooltip`, `Tabs`, `Accordion`, `Toast`.
+- `Skeleton`, `Breadcrumb`, `Pagination` com reticências.
+- `Rating` somente leitura, `PriceTag`, `QuantityStepper`, `EmptyState`, `ErrorState`.
+- `FieldWrapper` e `fieldControlClass` como base compartilhada dos campos.
+
+**Página e documentação**
+
+- `/design-system` com os 12 grupos de componentes e todos os estados.
+- Proteção por token: `lib/design-system/access.ts` + `POST /api/design-system/session`
+  emitindo cookie httpOnly restrito a `/design-system`.
+- `docs/DESIGN.md` com paleta, contrastes medidos, grid de 12 colunas, breakpoints,
+  motion, foco, estados obrigatórios, matriz de uso e anti-padrões.
+
+### Alterado
+
+- `components/icons.tsx` agora encapsula o Lucide com traço 1.5px (API preservada).
+- `app/catalogo/page.tsx` e `loading.tsx`: grade `2 → 3 → 4` colunas.
+- `components/empty-state.tsx` movido para `components/ui/empty-state.tsx`.
+- `next.config.mjs`: header `X-Robots-Tag: noindex, nofollow` em `/design-system`.
+- `app/robots.ts`: `/design-system` adicionado ao `disallow`.
+- `.env.example`: nova variável opcional `DESIGN_SYSTEM_TOKEN`.
+- `package.json`: versão `0.2.0`; dependências Radix UI e `lucide-react`.
 
 ### Decisões
-- `stock_status` sem `low_stock` (evita escassez inventada por construção).
-- Preços em CLP inteiro; constraint de banco impede "antes" sem desconto real.
-- Sem `middleware.ts` nesta parte (sem rotas autenticadas; entra na PARTE 4).
+
+- Superfícies escuras usam **branco com alpha** para texto secundário, porque
+  `#737373` sobre `#0A0A0A` dá 4,43:1 e falha AA.
+- Estado de erro comunicado sem cor, via borda, ícone e peso do texto.
+- Foco global: anel neon 2px + contorno preto 4px.
+- `Rating` retorna `null` quando `count <= 0`.

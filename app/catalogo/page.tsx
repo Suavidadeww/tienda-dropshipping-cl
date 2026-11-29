@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { EmptyState } from '@/components/empty-state';
-import { ProductCard } from '@/components/product-card';
+import { IconArrowLeft, IconSearch } from '@/components/icons';
 import { ButtonLink } from '@/components/ui/button';
-import { IconArrowLeft } from '@/components/icons';
+import { EmptyState } from '@/components/ui/empty-state';
+import { ProductCard } from '@/components/product-card';
 import { listCategories, listProducts } from '@/lib/queries/catalog';
 import { cn } from '@/lib/utils';
 
@@ -21,7 +21,8 @@ type CatalogoPageProps = {
 };
 
 export default async function CatalogoPage({ searchParams }: CatalogoPageProps) {
-  const activeSlug = typeof searchParams.categoria === 'string' ? searchParams.categoria : undefined;
+  const activeSlug =
+    typeof searchParams.categoria === 'string' ? searchParams.categoria : undefined;
 
   const [categories, products] = await Promise.all([
     listCategories(),
@@ -39,7 +40,11 @@ export default async function CatalogoPage({ searchParams }: CatalogoPageProps) 
         <EmptyState
           title="Esta categoría no existe"
           description="El enlace puede estar desactualizado. Revisa el catálogo completo para encontrar lo que buscas."
-          action={<ButtonLink href="/catalogo" variant="dark">Ver catálogo completo</ButtonLink>}
+          action={
+            <ButtonLink href="/catalogo" variant="secondary">
+              Ver catálogo completo
+            </ButtonLink>
+          }
         />
       </div>
     );
@@ -53,24 +58,24 @@ export default async function CatalogoPage({ searchParams }: CatalogoPageProps) 
           <>
             <Link
               href="/catalogo"
-              className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink"
+              className="inline-flex items-center gap-2 text-sm text-content-muted transition-colors hover:text-content"
             >
               <IconArrowLeft className="h-4 w-4" />
               Catálogo
             </Link>
-            <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            <h1 className="font-display text-3xl font-semibold tracking-tight text-content sm:text-4xl">
               {activeCategory.name}
             </h1>
             {activeCategory.description ? (
-              <p className="mt-2 max-w-2xl text-muted">{activeCategory.description}</p>
+              <p className="mt-2 max-w-2xl text-content-muted">{activeCategory.description}</p>
             ) : null}
           </>
         ) : (
           <>
-            <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            <h1 className="font-display text-3xl font-semibold tracking-tight text-content sm:text-4xl">
               Catálogo
             </h1>
-            <p className="mt-2 max-w-2xl text-muted">
+            <p className="mt-2 max-w-2xl text-content-muted">
               Todas las líneas de la tienda, con precios en pesos chilenos e IVA incluido.
             </p>
           </>
@@ -83,26 +88,28 @@ export default async function CatalogoPage({ searchParams }: CatalogoPageProps) 
           <Link
             href="/catalogo"
             className={cn(
-              'rounded-full border px-4 py-2 font-display text-xs font-medium transition-colors',
+              'rounded-pill border px-4 py-2 font-display text-xs font-medium transition-colors duration-200',
               !activeSlug
-                ? 'border-ink bg-ink text-paper'
-                : 'border-line-light bg-paper text-ink hover:border-ink'
+                ? 'border-edge-strong bg-inverse text-inverse-content'
+                : 'border-edge bg-base text-content hover:border-edge-strong'
             )}
           >
             Todo
           </Link>
+
           {categories.map((category) => {
             const isActive = activeSlug === category.slug;
+
             return (
               <Link
                 key={category.id}
                 href={`/catalogo?categoria=${category.slug}`}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'rounded-full border px-4 py-2 font-display text-xs font-medium transition-colors',
+                  'rounded-pill border px-4 py-2 font-display text-xs font-medium transition-colors duration-200',
                   isActive
-                    ? 'border-ink bg-ink text-paper'
-                    : 'border-line-light bg-paper text-ink hover:border-ink'
+                    ? 'border-edge-strong bg-inverse text-inverse-content'
+                    : 'border-edge bg-base text-content hover:border-edge-strong'
                 )}
               >
                 {category.name}
@@ -114,7 +121,7 @@ export default async function CatalogoPage({ searchParams }: CatalogoPageProps) 
 
       {/* Grade / estado vazio */}
       {products.length > 0 ? (
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
