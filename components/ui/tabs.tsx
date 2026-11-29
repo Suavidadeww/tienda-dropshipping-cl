@@ -1,17 +1,14 @@
 "use client";
 
 import * as TabsPrimitive from '@radix-ui/react-tabs';
-import type { ReactNode } from 'react';
+import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 
 import { cn } from '@/lib/utils';
 
 export const Tabs = TabsPrimitive.Root;
 
 /** Trilho de abas. Indicador neon embaixo da aba ativa. */
-export function TabsList({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+export function TabsList({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <TabsPrimitive.List
       className={cn(
@@ -23,7 +20,7 @@ export function TabsList({
   );
 }
 
-interface TabsTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface TabsTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   value: string;
 }
 

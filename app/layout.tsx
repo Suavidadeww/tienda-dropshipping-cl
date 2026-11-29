@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, Space_Grotesk } from 'next/font/google';
+import type { ReactNode } from 'react';
 
 import './globals.css';
 
@@ -62,7 +63,7 @@ export const viewport: Viewport = {
   themeColor: '#0A0A0A',
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // lang="es-CL" desde a raiz: acessibilidade (leitores de tela) e SEO.
     <html lang="es-CL" className={`${inter.variable} ${spaceGrotesk.variable}`}>

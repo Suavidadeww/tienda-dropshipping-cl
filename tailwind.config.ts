@@ -139,6 +139,15 @@ const config: Config = {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0.55' },
         },
+        /* Expande/colapsa usando a altura real medida pelo Radix. */
+        'accordion-down': {
+          from: { height: '0', opacity: '0' },
+          to: { height: 'var(--radix-accordion-content-height)', opacity: '1' },
+        },
+        'accordion-up': {
+          from: { height: 'var(--radix-accordion-content-height)', opacity: '1' },
+          to: { height: '0', opacity: '0' },
+        },
       },
 
       animation: {
@@ -149,6 +158,8 @@ const config: Config = {
         'slide-in-bottom': 'slide-in-bottom 250ms cubic-bezier(0.22, 1, 0.36, 1)',
         'scale-in': 'scale-in 200ms cubic-bezier(0.22, 1, 0.36, 1)',
         'pulse-soft': 'pulse-soft 1.6s ease-in-out infinite',
+        'accordion-down': 'accordion-down 200ms cubic-bezier(0.22, 1, 0.36, 1)',
+        'accordion-up': 'accordion-up 150ms cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },

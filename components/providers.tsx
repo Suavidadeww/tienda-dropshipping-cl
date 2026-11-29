@@ -2,7 +2,7 @@
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import * as TooltipPrimitive from '@radix-ui/react-tooltip';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import { ToastProvider } from '@/components/ui/toast';
 
@@ -13,7 +13,7 @@ import { ToastProvider } from '@/components/ui/toast';
  * - TooltipProvider: atraso único de 200ms para todos os tooltips da árvore.
  * - ToastProvider: fila de notificações, controlada por `useToast()`.
  */
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(
     () =>
       new QueryClient({

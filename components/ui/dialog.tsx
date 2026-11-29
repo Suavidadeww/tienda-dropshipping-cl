@@ -1,7 +1,7 @@
 "use client";
 
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-import type { ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 
 import { IconClose } from '@/components/icons';
 import { cn } from '@/lib/utils';
@@ -48,14 +48,14 @@ export function DialogContent({ children, className, hideClose = false }: Dialog
   );
 }
 
-export function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+export function DialogHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cn('flex flex-col gap-1.5 pr-10', className)} {...props} />;
 }
 
 export function DialogTitle({
   className,
   ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
+}: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <DialogPrimitive.Title
       className={cn('font-display text-lg font-semibold text-content', className)}
@@ -67,7 +67,7 @@ export function DialogTitle({
 export function DialogDescription({
   className,
   ...props
-}: React.HTMLAttributes<HTMLParagraphElement>) {
+}: HTMLAttributes<HTMLParagraphElement>) {
   return (
     <DialogPrimitive.Description
       className={cn('text-sm leading-relaxed text-content-muted', className)}
@@ -76,7 +76,7 @@ export function DialogDescription({
   );
 }
 
-export function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+export function DialogFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(

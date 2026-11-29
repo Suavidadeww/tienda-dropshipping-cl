@@ -28,8 +28,9 @@ interface FieldWrapperProps {
 }
 
 /**
- * Estrutura comum de um campo: rótulo, controle, dica e erro devidamente
- * associados por `aria-describedby`.
+ * Estrutura comum de um campo: rótulo, controle, dica e erro.
+ * A associação `aria-describedby` é feita pelo próprio controle (Input, Select…),
+ * que conhece os IDs derivados de `id`.
  */
 export function FieldWrapper({
   id,
@@ -40,10 +41,6 @@ export function FieldWrapper({
   className,
   children,
 }: FieldWrapperProps) {
-  const hintId = hint ? `${id}-hint` : undefined;
-  const errorId = error ? `${id}-error` : undefined;
-  const describedBy = [errorId, hintId].filter(Boolean).join(' ') || undefined;
-
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
       {label ? (
@@ -61,20 +58,18 @@ export function FieldWrapper({
       {children}
 
       {error ? (
-        <p id={errorId} role="alert" className="flex items-start gap-1.5 text-xs font-medium text-content">
+        <p
+          id={`${id}-error`}
+          role="alert"
+          className="flex items-start gap-1.5 text-xs font-medium text-content"
+        >
           <IconAlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>{error}</span>
         </p>
       ) : hint ? (
-        <p id={hintId} className="text-xs text-content-muted">
+        <p id={`${id}-hint`} className="text-xs text-content-muted">
           {hint}
         </p>
-      ) : null}
-
-      {describedBy ? (
-        // A associação é feita via prop nos componentes; este span garante que os
-        // IDs existam no DOM mesmo quando o controle é renderizado pelo Radix.
-        <span className="sr-only" />
       ) : null}
     </div>
   );

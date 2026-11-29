@@ -26,19 +26,19 @@ export default async function HomePage() {
   return (
     <>
       {/* ------------------------------------------------ */}
-      {/* HERO — fundo preto, texto branco, CTA em neon      */}
+      {/* HERO — superfície escura, tokens semânticos       */}
       {/* ------------------------------------------------ */}
-      <section className="bg-ink text-paper">
+      <section className="surface-dark bg-base">
         <div className="shell py-20 sm:py-28 lg:py-32">
-          <p className="font-display text-xs uppercase tracking-[0.25em] text-paper/60">
+          <p className="font-display text-xs uppercase tracking-[0.25em] text-content-muted">
             Accesorios · Chile
           </p>
 
-          <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-            Detalles que <span className="text-neon">definen</span> tu estilo
+          <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight text-content sm:text-5xl lg:text-6xl">
+            Detalles que <span className="text-accent">definen</span> tu estilo
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-paper/70 sm:text-lg">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-content-muted sm:text-lg">
             {BRAND.description}
           </p>
 
@@ -47,21 +47,23 @@ export default async function HomePage() {
               Ver catálogo
               <IconArrowRight className="h-4 w-4" />
             </ButtonLink>
-            <ButtonLink href="/catalogo?categoria=relojes-hombre" variant="outline-dark" size="lg">
+            <ButtonLink href="/catalogo?categoria=relojes-hombre" variant="outline" size="lg">
               Ver relojes
             </ButtonLink>
           </div>
 
           {/* Faixa de confiança: só afirmações verdadeiras por construção. */}
-          <ul className="mt-12 grid gap-4 border-t border-line-dark pt-8 sm:grid-cols-3">
+          <ul className="mt-12 grid gap-4 border-t border-edge pt-8 sm:grid-cols-3">
             {BRAND.valueProps.map((prop) => (
               <li key={prop.title} className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-neon text-ink">
-                  <IconCheck className="h-3 w-3" />
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-accent-content">
+                  <IconCheck className="h-3 w-3" strokeWidth={2.5} />
                 </span>
                 <div>
-                  <p className="font-display text-sm font-medium text-paper">{prop.title}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-paper/60">{prop.description}</p>
+                  <p className="font-display text-sm font-medium text-content">{prop.title}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-content-muted">
+                    {prop.description}
+                  </p>
                 </div>
               </li>
             ))}
@@ -73,7 +75,7 @@ export default async function HomePage() {
       {/* CATEGORÍAS                                        */}
       {/* ------------------------------------------------ */}
       {categories.length > 0 ? (
-        <section id="categorias" className="scroll-mt-24 bg-paper py-20 sm:py-24">
+        <section id="categorias" className="scroll-mt-24 bg-base py-20 sm:py-24">
           <div className="shell">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <SectionHeading
@@ -100,7 +102,7 @@ export default async function HomePage() {
       {/* DESTACADOS — só renderiza se houver produto       */}
       {/* ------------------------------------------------ */}
       {featured.length > 0 ? (
-        <section className="bg-surface-light py-20 sm:py-24">
+        <section className="bg-subtle py-20 sm:py-24">
           <div className="shell">
             <SectionHeading
               eyebrow="Selección"
@@ -121,7 +123,7 @@ export default async function HomePage() {
       {/* ------------------------------------------------ */}
       {/* MANIFIESTO — compromissos verificáveis            */}
       {/* ------------------------------------------------ */}
-      <section className="bg-ink py-20 text-paper sm:py-24">
+      <section className="surface-dark bg-base py-20 sm:py-24">
         <div className="shell">
           <SectionHeading
             eyebrow="Nuestra promesa"
@@ -148,13 +150,13 @@ export default async function HomePage() {
               <article
                 key={item.title}
                 className={cn(
-                  'rounded-card border border-line-dark p-6',
-                  index === 0 && 'border-neon/40'
+                  'rounded-card border border-edge bg-subtle p-6',
+                  index === 0 && 'border-accent/40'
                 )}
               >
-                <span className="font-display text-xs text-paper/40">0{index + 1}</span>
-                <h3 className="mt-4 font-display text-lg font-medium text-paper">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-paper/65">{item.body}</p>
+                <span className="font-display text-xs text-content-muted">0{index + 1}</span>
+                <h3 className="mt-4 font-display text-lg font-medium text-content">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-content-muted">{item.body}</p>
               </article>
             ))}
           </div>
@@ -164,14 +166,14 @@ export default async function HomePage() {
       {/* ------------------------------------------------ */}
       {/* NEWSLETTER                                        */}
       {/* ------------------------------------------------ */}
-      <section className="bg-paper py-20 sm:py-24">
+      <section className="bg-base py-20 sm:py-24">
         <div className="shell">
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow">Novedades</p>
-            <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-content sm:text-3xl">
               Novedades, sin spam
             </h2>
-            <p className="mt-3 text-muted">
+            <p className="mt-3 text-content-muted">
               Te escribimos solo cuando hay novedades reales: nuevos ingresos y cambios de precio.
               Puedes salirte cuando quieras.
             </p>
